@@ -1,6 +1,6 @@
 // CSV -> src/data/productos.json
 // Uso: npm run productos
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'csv-parse/sync';
@@ -12,6 +12,10 @@ const OUT_PATH = resolve(root, 'src/data/productos.json');
 const IMAGES_DIR = resolve(root, 'src/assets/productos');
 // Ruta con la que el loader `file()` resuelve imágenes: relativa al JSON.
 const IMAGE_REF_PREFIX = '../assets/productos/';
+// Fotos del menú generadas por `npm run menu`: src/assets/menu/<categoria>/<id>.webp.
+// Si la columna "imagen" está vacía (o dice iCloud), se usa la foto cuyo nombre es el id del producto.
+const MENU_IMAGES_DIR = resolve(root, 'src/assets/menu');
+const MENU_REF_PREFIX = '../assets/menu/';
 
 // Categorías para filas sin categoría (ej. bebidas embotelladas). Se avisa por consola.
 const DEFAULT_CATEGORIAS = ['desayuno', 'tarde'];
@@ -84,6 +88,21 @@ const records = parse(raw, {
   relax_column_count: false,
 });
 
+// id -> "categoria/id.webp" de las fotos del menú disponibles.
+const menuImages = new Map();
+const menuDuplicates = [];
+if (existsSync(MENU_IMAGES_DIR)) {
+  for (const dir of readdirSync(MENU_IMAGES_DIR, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+    for (const file of readdirSync(resolve(MENU_IMAGES_DIR, dir.name)).filter((f) => f.endsWith('.webp'))) {
+      const id = file.slice(0, -'.webp'.length);
+      const ref = `${dir.name}/${file}`;
+      if (menuImages.has(id)) menuDuplicates.push(`  ${menuImages.get(id)} y ${ref} son la foto del mismo producto "${id}"`);
+      else menuImages.set(id, ref);
+    }
+  }
+}
+const menuImagesUsed = new Set();
+
 const seen = new Map();
 const items = [];
 
@@ -110,6 +129,9 @@ records.forEach((row, i) => {
     if (!NO_IMAGE.has(fold(img))) {
       if (!existsSync(resolve(IMAGES_DIR, img))) throw new Error(`imagen no existe en src/assets/productos/: "${img}"`);
       item.imagen = IMAGE_REF_PREFIX + img;
+    } else if (menuImages.has(id)) {
+      item.imagen = MENU_REF_PREFIX + menuImages.get(id);
+      menuImagesUsed.add(id);
     }
 
     const descripcion = clean(row.descripcion);
@@ -125,6 +147,11 @@ records.forEach((row, i) => {
     fail(line, label, e.message);
   }
 });
+
+errors.push(...menuDuplicates);
+for (const [id, ref] of menuImages) {
+  if (!menuImagesUsed.has(id)) warnings.push(`  src/assets/menu/${ref}: no hay producto con id "${id}" (revisa el nombre de la foto o ALIAS en scripts/preparar-menu.mjs)`);
+}
 
 if (errors.length) {
   console.error(`✖ ${errors.length} error(es) en ${CSV_PATH}:\n${errors.join('\n')}`);

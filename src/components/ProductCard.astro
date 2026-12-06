@@ -20,8 +20,16 @@ const formatoPrecio = new Intl.NumberFormat('es-CO', {
 ---
 
 <li class="overflow-hidden rounded-2xl border border-ink/25 bg-paper shadow-sm transition duration-200 hover:-translate-y-1 hover:border-ink/50 hover:shadow-md">
-  <div class="aspect-[4/3] overflow-hidden bg-wheat">
-    <Image src={imagen ?? placeholder} alt={imagen ? nombre : ''} width={480} class="h-full w-full object-cover transition duration-300 hover:scale-105" />
+  <!-- Las fotos del menú tienen fondo blanco: mix-blend-multiply lo funde con el bg-paper del contenedor (que va en el
+       propio div para que también funcione en iOS Safari, igual que en BouquetsCatalogo). El placeholder conserva bg-wheat. -->
+  <div class:list={['aspect-[4/3] overflow-hidden', imagen ? 'bg-paper' : 'bg-wheat']}>
+    <!-- widths/sizes: el navegador elige el tamaño según el ancho de la tarjeta y la densidad de la pantalla (Retina,
+         celulares), así la foto no se estira. sizes sigue la grilla de /menu: 3 columnas (~360px) desde lg, 2 antes. -->
+    {imagen ? (
+      <Image src={imagen} alt={nombre} widths={[360, 540, 720, 1080]} sizes="(min-width: 1024px) 360px, 50vw" quality={85} class="h-full w-full object-cover mix-blend-multiply transition duration-300 hover:scale-105" />
+    ) : (
+      <Image src={placeholder} alt="" width={480} class="h-full w-full object-cover transition duration-300 hover:scale-105" />
+    )}
   </div>
   <div class="flex min-h-36 flex-col p-3 sm:min-h-40 sm:p-5">
     <h3 class="font-display text-base leading-snug font-semibold sm:text-xl">{nombre}</h3>
