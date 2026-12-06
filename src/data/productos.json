@@ -355,6 +355,7 @@
     ],
     "precio": 11500,
     "codigo": "033",
+    "imagen": "../assets/menu/panaderia/pastel-de-pollo.webp",
     "descripcion": "Masa horneada con relleno de pollo, ideal para cualquier momento."
   },
   {
@@ -367,6 +368,7 @@
     ],
     "precio": 12000,
     "codigo": "034",
+    "imagen": "../assets/menu/panaderia/pastel-de-carne.webp",
     "descripcion": "Masa dorada con relleno de carne, una preparación clásica."
   },
   {
@@ -378,6 +380,7 @@
     ],
     "precio": 7200,
     "codigo": "035",
+    "imagen": "../assets/menu/panaderia/empanada-de-carne.webp",
     "descripcion": "Masa crujiente con relleno de carne, perfecta para cualquier antojo."
   },
   {
@@ -389,6 +392,7 @@
     ],
     "precio": 8600,
     "codigo": "036",
+    "imagen": "../assets/menu/panaderia/empanada-chilena.webp",
     "descripcion": "Una preparación de inspiración chilena, con masa horneada y relleno salado."
   },
   {
@@ -594,6 +598,7 @@
     ],
     "precio": 6300,
     "codigo": "056",
+    "imagen": "../assets/menu/panaderia/pan-de-chocolate.webp",
     "descripcion": "Pan horneado con chocolate."
   },
   {
@@ -606,6 +611,7 @@
     ],
     "precio": 8800,
     "codigo": "057",
+    "imagen": "../assets/menu/panaderia/croissant-de-almendra.webp",
     "descripcion": "Hojaldre delicado con el sabor característico de la almendra."
   },
   {
@@ -618,6 +624,7 @@
     ],
     "precio": 5200,
     "codigo": "058",
+    "imagen": "../assets/menu/panaderia/pastel-gloria.webp",
     "descripcion": "Clásico de panadería, con una combinación dulce y tradicional."
   },
   {
@@ -630,6 +637,7 @@
     ],
     "precio": 4500,
     "codigo": "059",
+    "imagen": "../assets/menu/panaderia/pasaboca.webp",
     "descripcion": "Pequeña preparación de panadería, ideal para acompañar tus bebidas."
   },
   {
@@ -642,6 +650,7 @@
     ],
     "precio": 6000,
     "codigo": "060",
+    "imagen": "../assets/menu/panaderia/roscones.webp",
     "descripcion": "Panadería tradicional de textura suave y sabor dulce."
   },
   {
@@ -654,6 +663,7 @@
     ],
     "precio": 5800,
     "codigo": "061",
+    "imagen": "../assets/menu/panaderia/rollo-de-canela.webp",
     "descripcion": "Masa suave enrollada con canela, de aroma cálido y delicioso."
   },
   {
@@ -666,6 +676,7 @@
     ],
     "precio": 5200,
     "codigo": "062",
+    "imagen": "../assets/menu/panaderia/pan-de-avena-pequeno.webp",
     "descripcion": "Pan de textura suave elaborado con avena."
   },
   {
@@ -678,6 +689,7 @@
     ],
     "precio": 6500,
     "codigo": "063",
+    "imagen": "../assets/menu/panaderia/pan-catalan.webp",
     "descripcion": "Pan de corteza característica y miga suave, ideal para acompañar."
   },
   {
@@ -690,6 +702,7 @@
     ],
     "precio": 4700,
     "codigo": "064",
+    "imagen": "../assets/menu/panaderia/croissant-de-mantequilla.webp",
     "descripcion": "Hojaldre dorado, delicado y elaborado con el sabor de la mantequilla."
   },
   {
@@ -702,6 +715,7 @@
     ],
     "precio": 5500,
     "codigo": "065",
+    "imagen": "../assets/menu/panaderia/palito-de-queso.webp",
     "descripcion": "Masa horneada con queso, dorada y perfecta para cualquier antojo."
   },
   {
@@ -714,6 +728,7 @@
     ],
     "precio": 4800,
     "codigo": "066",
+    "imagen": "../assets/menu/panaderia/pan-de-yuca.webp",
     "descripcion": "Pan tradicional de almidón de yuca y queso, de textura característica."
   },
   {
@@ -726,6 +741,7 @@
     ],
     "precio": 4800,
     "codigo": "067",
+    "imagen": "../assets/menu/panaderia/pandebono.webp",
     "descripcion": "Clásico colombiano de queso y almidón, dorado por fuera y suave por dentro."
   },
   {
@@ -738,6 +754,7 @@
     ],
     "precio": 5000,
     "codigo": "068",
+    "imagen": "../assets/menu/panaderia/almojabana.webp",
     "descripcion": "Pan tradicional de queso, muy suave."
   },
   {
@@ -750,6 +767,7 @@
     ],
     "precio": 4400,
     "codigo": "069",
+    "imagen": "../assets/menu/panaderia/pan-sandwich.webp",
     "descripcion": "Pan suave y versátil, ideal para preparar tus sánduches favoritos."
   },
   {
@@ -762,6 +780,7 @@
     ],
     "precio": 5200,
     "codigo": "070",
+    "imagen": "../assets/menu/panaderia/pan-de-arandanos-pequeno.webp",
     "descripcion": "Pan suave con notas frutales de arándanos."
   },
   {
@@ -774,6 +793,7 @@
     ],
     "precio": 5200,
     "codigo": "071",
+    "imagen": "../assets/menu/panaderia/pan-de-semillas-y-cereales-pequeno.webp",
     "descripcion": "Pan con semillas y cereales que aportan textura en cada tajada."
   },
   {
@@ -786,6 +806,7 @@
     ],
     "precio": 4200,
     "codigo": "072",
+    "imagen": "../assets/menu/panaderia/pan-baguette-pequeno.webp",
     "descripcion": "Pan de corteza dorada y miga suave."
   },
   {
@@ -798,6 +819,7 @@
     ],
     "precio": 6500,
     "codigo": "073",
+    "imagen": "../assets/menu/panaderia/pan-en-horno-de-lena.webp",
     "descripcion": "Pan horneado en leña, con corteza característica y aroma tradicional."
   },
   {
@@ -809,6 +831,7 @@
     ],
     "precio": 8400,
     "codigo": "074",
+    "imagen": "../assets/menu/panaderia/masa-para-pizza.webp",
     "descripcion": "Masa lista para preparar pizzas caseras con tu combinación favorita."
   },
   {
@@ -820,6 +843,7 @@
     ],
     "precio": 3300,
     "codigo": "075",
+    "imagen": "../assets/menu/panaderia/pan-de-hamburguesa.webp",
     "descripcion": "Pan suave y ligero, ideal para preparar hamburguesas en casa."
   },
   {
@@ -832,6 +856,7 @@
     ],
     "precio": 16800,
     "codigo": "076",
+    "imagen": "../assets/menu/panaderia/pan-brioche-de-molde.webp",
     "descripcion": "Pan de miga suave y delicada, ideal para tostadas y sánduches."
   },
   {
@@ -844,6 +869,7 @@
     ],
     "precio": 16800,
     "codigo": "077",
+    "imagen": "../assets/menu/panaderia/pan-de-yogurt-en-molde.webp",
     "descripcion": "Pan de textura suave, perfecto para desayunos y meriendas."
   },
   {
@@ -856,6 +882,7 @@
     ],
     "precio": 7800,
     "codigo": "078",
+    "imagen": "../assets/menu/panaderia/pan-baguette.webp",
     "descripcion": "Corteza dorada y crujiente con interior suave, ideal para compartir."
   },
   {
@@ -868,6 +895,7 @@
     ],
     "precio": 12600,
     "codigo": "079",
+    "imagen": "../assets/menu/panaderia/pan-baguette-de-tomate.webp",
     "descripcion": "Baguette con el toque característico del tomate."
   },
   {
@@ -880,6 +908,7 @@
     ],
     "precio": 13500,
     "codigo": "080",
+    "imagen": "../assets/menu/panaderia/pan-de-granja.webp",
     "descripcion": "Pan de estilo artesanal, perfecto para acompañar comidas y compartir."
   },
   {
@@ -892,6 +921,7 @@
     ],
     "precio": 17500,
     "codigo": "081",
+    "imagen": "../assets/menu/panaderia/pan-de-semillas-y-cereales.webp",
     "descripcion": "Combinación de semillas y cereales que aporta textura y carácter."
   },
   {
@@ -1031,7 +1061,8 @@
       "bebidas"
     ],
     "precio": 4500,
-    "codigo": "095"
+    "codigo": "095",
+    "imagen": "../assets/menu/bebidas/kumis-alpina.webp"
   },
   {
     "id": "yogurt-alpina",
@@ -1040,7 +1071,8 @@
       "bebidas"
     ],
     "precio": 4500,
-    "codigo": "096"
+    "codigo": "096",
+    "imagen": "../assets/menu/bebidas/yogurt-alpina.webp"
   },
   {
     "id": "avena-alpina",
@@ -1049,7 +1081,8 @@
       "bebidas"
     ],
     "precio": 5000,
-    "codigo": "097"
+    "codigo": "097",
+    "imagen": "../assets/menu/bebidas/avena-alpina.webp"
   },
   {
     "id": "yox-alpina",
@@ -1058,7 +1091,8 @@
       "bebidas"
     ],
     "precio": 3800,
-    "codigo": "098"
+    "codigo": "098",
+    "imagen": "../assets/menu/bebidas/yox-alpina.webp"
   },
   {
     "id": "agua-manantial",
@@ -1067,7 +1101,8 @@
       "bebidas"
     ],
     "precio": 5500,
-    "codigo": "099"
+    "codigo": "099",
+    "imagen": "../assets/menu/bebidas/agua-manantial.webp"
   },
   {
     "id": "fuze-tea",
@@ -1076,7 +1111,8 @@
       "bebidas"
     ],
     "precio": 5000,
-    "codigo": "100"
+    "codigo": "100",
+    "imagen": "../assets/menu/bebidas/fuze-tea.webp"
   },
   {
     "id": "pony-malta",
@@ -1085,7 +1121,8 @@
       "bebidas"
     ],
     "precio": 5200,
-    "codigo": "101"
+    "codigo": "101",
+    "imagen": "../assets/menu/bebidas/pony-malta.webp"
   },
   {
     "id": "gatorade",
@@ -1094,7 +1131,8 @@
       "bebidas"
     ],
     "precio": 6500,
-    "codigo": "102"
+    "codigo": "102",
+    "imagen": "../assets/menu/bebidas/gatorade.webp"
   },
   {
     "id": "te-hatsu",
@@ -1103,7 +1141,8 @@
       "bebidas"
     ],
     "precio": 9000,
-    "codigo": "103"
+    "codigo": "103",
+    "imagen": "../assets/menu/bebidas/te-hatsu.webp"
   },
   {
     "id": "aloe-vera-liche-natural-y-zero",
@@ -1112,7 +1151,8 @@
       "bebidas"
     ],
     "precio": 13000,
-    "codigo": "104"
+    "codigo": "104",
+    "imagen": "../assets/menu/bebidas/aloe-vera-liche-natural-y-zero.webp"
   },
   {
     "id": "bretana",
@@ -1121,7 +1161,8 @@
       "bebidas"
     ],
     "precio": 5000,
-    "codigo": "105"
+    "codigo": "105",
+    "imagen": "../assets/menu/bebidas/bretana.webp"
   },
   {
     "id": "ginger-ale",
@@ -1130,7 +1171,8 @@
       "bebidas"
     ],
     "precio": 5000,
-    "codigo": "106"
+    "codigo": "106",
+    "imagen": "../assets/menu/bebidas/ginger-ale.webp"
   },
   {
     "id": "gaseosa-400ml",
@@ -1139,7 +1181,8 @@
       "bebidas"
     ],
     "precio": 5500,
-    "codigo": "107"
+    "codigo": "107",
+    "imagen": "../assets/menu/bebidas/gaseosa-400ml.webp"
   },
   {
     "id": "gaseosa-300ml",
@@ -1148,6 +1191,102 @@
       "bebidas"
     ],
     "precio": 5000,
-    "codigo": "108"
+    "codigo": "108",
+    "imagen": "../assets/menu/bebidas/gaseosa-300ml.webp"
+  },
+  {
+    "id": "brioche-de-chocolate",
+    "nombre": "Brioche de Chocolate",
+    "categorias": [
+      "desayuno",
+      "panaderia",
+      "tarde"
+    ],
+    "precio": 16800,
+    "codigo": "109",
+    "imagen": "../assets/menu/panaderia/brioche-de-chocolate.webp",
+    "descripcion": "Brioche suave y esponjoso con vetas de chocolate en cada tajada."
+  },
+  {
+    "id": "pan-baguette-de-tomate-pequeno",
+    "nombre": "Pan Baguette de Tomate Pequeño",
+    "categorias": [
+      "desayuno",
+      "panaderia",
+      "tarde"
+    ],
+    "precio": 6300,
+    "codigo": "110",
+    "imagen": "../assets/menu/panaderia/pan-baguette-de-tomate-pequeno.webp",
+    "descripcion": "Versión individual de nuestra baguette, con el toque característico del tomate."
+  },
+  {
+    "id": "pan-de-arandanos",
+    "nombre": "Pan de Arándanos",
+    "categorias": [
+      "desayuno",
+      "panaderia",
+      "tarde"
+    ],
+    "precio": 13500,
+    "codigo": "111",
+    "imagen": "../assets/menu/panaderia/pan-de-arandanos.webp",
+    "descripcion": "Pan suave con notas frutales de arándanos, en tamaño para compartir."
+  },
+  {
+    "id": "pan-de-linaza",
+    "nombre": "Pan de Linaza",
+    "categorias": [
+      "desayuno",
+      "panaderia",
+      "tarde"
+    ],
+    "precio": 13500,
+    "codigo": "112",
+    "imagen": "../assets/menu/panaderia/pan-de-linaza.webp",
+    "descripcion": "Pan con semillas de linaza que aportan textura y sabor, ideal para compartir."
+  },
+  {
+    "id": "pan-de-linaza-pequeno",
+    "nombre": "Pan de Linaza Pequeño",
+    "categorias": [
+      "desayuno",
+      "panaderia",
+      "tarde"
+    ],
+    "precio": 5200,
+    "codigo": "113",
+    "imagen": "../assets/menu/panaderia/pan-de-linaza-pequeno.webp",
+    "descripcion": "Pan con semillas de linaza, de textura suave y sabor delicado."
+  },
+  {
+    "id": "avena-finesse",
+    "nombre": "Avena Finesse",
+    "categorias": [
+      "bebidas"
+    ],
+    "precio": 5500,
+    "codigo": "114",
+    "imagen": "../assets/menu/bebidas/avena-finesse.webp"
+  },
+  {
+    "id": "kombucha",
+    "nombre": "Kombucha",
+    "categorias": [
+      "bebidas"
+    ],
+    "precio": 9000,
+    "codigo": "115",
+    "imagen": "../assets/menu/bebidas/kombucha.webp"
+  },
+  {
+    "id": "kumis-el-hato",
+    "nombre": "Kumis El Hato",
+    "categorias": [
+      "bebidas"
+    ],
+    "precio": 4500,
+    "codigo": "116",
+    "imagen": "../assets/menu/bebidas/kumis-el-hato.webp"
   }
 ]
