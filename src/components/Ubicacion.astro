@@ -1,0 +1,44 @@
+---
+// Sección "Encuéntranos": dirección, horario, teléfono y mapa. Se usa en la home y en /ubicacion/.
+import { direccionVisible, mapsEmbedUrl, mapsUrl, mensajes, negocio, rangoHoras, telUrl, whatsappUrl } from '../data/negocio';
+
+const btn = 'inline-flex items-center rounded-full px-6 py-3 font-medium';
+---
+<section id="ubicacion" class="mx-auto max-w-6xl scroll-mt-28 px-6 py-10 md:py-14">
+  <h2 class="font-display text-3xl font-semibold tracking-tight md:text-5xl">Encuéntranos en Chía</h2>
+
+  <div class="mt-10 grid gap-8 md:grid-cols-[1fr_1.2fr] md:gap-12">
+    <div>
+      <h3 class="font-display text-2xl font-semibold">{negocio.sede}</h3>
+      <p class="mt-2 text-ink/70">{direccionVisible}</p>
+      <p class="text-sm text-ink/50">{negocio.referencia}</p>
+      <p class="mt-2 text-ink/70">Teléfono: <a href={telUrl} class="font-medium text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink">{negocio.telefonoVisible}</a></p>
+
+      <dl class="mt-6 divide-y divide-ink/20 border-y border-ink/20">
+        {negocio.horarios.map((h) => (
+          <div class="flex items-baseline justify-between gap-4 py-3">
+            <dt class="text-ink/70">{h.etiqueta}</dt>
+            <dd class="font-medium whitespace-nowrap">{rangoHoras(h)}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-6 grid grid-cols-2 gap-3 md:flex">
+        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class={`${btn} min-h-12 justify-center bg-ink text-paper`}>
+          Cómo llegar
+        </a>
+        <a href={whatsappUrl(mensajes.reserva)} target="_blank" rel="noopener noreferrer" class={`${btn} min-h-12 justify-center border-2 border-ink`}>
+          Reservar
+        </a>
+      </div>
+    </div>
+
+    <iframe
+      src={mapsEmbedUrl}
+      title="Mapa de Bukë en Chía"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      class="pointer-events-none h-72 w-full rounded-2xl border-0 md:pointer-events-auto md:h-full md:min-h-96 md:-translate-y-16"
+    ></iframe>
+  </div>
+</section>

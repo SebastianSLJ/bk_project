@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PetFriendly from '../components/PetFriendly.astro';
+import Ubicacion from '../components/Ubicacion.astro';
 import BouquetsCatalogo from '../components/BouquetsCatalogo.astro';
 import logoImage from '../images/45.png';
 import { Image } from 'astro:assets';
@@ -16,10 +17,10 @@ import lasagna from '../images/favorites/lasagna-casera.jpg';
 import panGranja from '../images/favorites/pan-granja.jpg';
 import cheesecake from '../images/favorites/cheesecake.jpg';
 
-import { contacto, mapsUrl } from '../data/contacto';
+import { mapsUrl, negocio, whatsappUrl } from '../data/negocio';
 import { categorias } from '../data/categorias.mjs';
 
-const brand = 'Bukë';
+const brand = negocio.marca;
 const announcement = ['Parqueadero gratuito', 'Desayunos', 'Brunch', 'Almuerzo', 'Repostería', 'Domicilios', 'Pet Friendly'];
 const announcementLabel = announcement.join(', ');
 // Categorías del desplegable: las mismas de /menu (se omiten las que no tienen productos disponibles).
@@ -68,22 +69,9 @@ const icons = {
 };
 
 
-const sede = {
-  name: 'Bukë Chía',
-  address: 'Km 2, Chía, Cundinamarca',
-  landmark: '200mts antes de C.C Fontanar',
-  hours: [
-    { days: 'Lunes a Jueves', time: '7:00 a.m. a 7:00 p.m.' },
-    { days: 'Viernes y Sábado', time: '7:00 a.m. a 8:00 p.m.' }, 
-    { days: 'Domingos y Festivos', time: '7:00 a.m. a 7:00 p.m.' }       
-  ],
-  coords: contacto.coords,
-  whatsapp: contacto.whatsapp,  
-};
-
 const quick = [
   { label: 'Ver menú', href: '/menu', icon: 'menu' },
-  { label: 'Domicilios', href: '#', icon: 'delivery', external: true }, // TODO: link real de pedidos
+  { label: 'Domicilios', href: whatsappUrl(), icon: 'delivery', external: true },
   { label: 'Horarios', href: '#ubicacion', icon: 'clock' },
   { label: 'Cómo llegar', href: mapsUrl, icon: 'pin', external: true },
 ];
@@ -93,7 +81,6 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
 
 
 
-const btn = 'inline-flex items-center rounded-full px-6 py-3 font-medium';
 ---
 <Layout title={`${brand} | Panadería, café y repostería en Chía`} description="Pan de masa madre, café y repostería hechos cada día. Reserva tu mesa o pide para llevar.">
   <header class="sticky top-0 z-30 border-b border-ink/10 bg-paper text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
@@ -246,7 +233,7 @@ const btn = 'inline-flex items-center rounded-full px-6 py-3 font-medium';
 
     <section id="panaderia" class="bg-paper py-10 md:py-12">
       <div class="mx-auto max-w-6xl px-6">
-        <h2 class="font-display max-w-2xl text-3xl font-semibold tracking-tight md:text-5xl">Favoritos de Bukë</h2>
+        <h2 class="font-display max-w-2xl text-3xl font-semibold tracking-tight md:text-5xl">Favoritos de Bukë</h2>
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink/80 md:text-lg">
           Una selección de nuestros imprescindibles,
           hechos para disfrutar una y otra vez
@@ -343,49 +330,7 @@ const btn = 'inline-flex items-center rounded-full px-6 py-3 font-medium';
       <span class="h-px flex-1 bg-ink/20"></span>
     </div>
 
-    <!-- Sedes y reservas -->
-    <section id="ubicacion" class="mx-auto max-w-6xl scroll-mt-28 px-6 py-10 md:py-14">
-  <h2 class="font-display text-3xl font-semibold tracking-tight md:text-5xl">Encuéntranos en Chía</h2>
-
-  <div class="mt-10 grid gap-8 md:grid-cols-[1fr_1.2fr] md:gap-12">
-    <div>
-      <h3 class="font-display text-2xl font-semibold">{sede.name}</h3>
-      <p class="mt-2 text-ink/70">{sede.address}</p>
-      <p class="text-sm text-ink/50">{sede.landmark}</p>
-
-      <dl class="mt-6 divide-y divide-ink/20 border-y border-ink/20">
-        {sede.hours.map((h) => (
-          <div class="flex items-baseline justify-between gap-4 py-3">
-            <dt class="text-ink/70">{h.days}</dt>
-            <dd class="font-medium whitespace-nowrap">{h.time}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <div class="mt-6 grid grid-cols-2 gap-3 md:flex">
-        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class={`${btn} min-h-12 justify-center bg-ink text-paper`}>
-          Cómo llegar
-        </a>
-        <a
-          href={`https://wa.me/${sede.whatsapp}?text=${encodeURIComponent('Hola, quiero reservar una mesa en Bukë Chía.')}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class={`${btn} min-h-12 justify-center border-2 border-ink`}
-        >
-          Reservar
-        </a>
-      </div>
-    </div>
-
-    <iframe
-      src={`https://www.google.com/maps?q=${sede.coords}&output=embed`}
-      title="Mapa de Bukë en Chía"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-      class="pointer-events-none h-72 w-full rounded-2xl border-0 md:pointer-events-auto md:h-full md:min-h-96 md:-translate-y-16"
-    ></iframe>
-  </div>
-</section>
+    <Ubicacion />
 
   </main>
 

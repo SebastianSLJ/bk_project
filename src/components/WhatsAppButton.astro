@@ -1,5 +1,5 @@
 ---
-import { contacto } from '../data/contacto';
+import { mensajes, negocio } from '../data/negocio';
 interface Props {
   phone?: string;
   message?: string;
@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  phone = contacto.whatsapp,
-  message = contacto.mensajeDomicilio,
+  phone = negocio.telefono,
+  message = mensajes.domicilio,
   position = 'bottom-right',
 } = Astro.props;
 

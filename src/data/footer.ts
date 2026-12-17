@@ -1,4 +1,4 @@
-import { contacto as contactoWhatsApp, whatsappUrl } from './contacto';
+import { mensajes, negocio, whatsappUrl } from './negocio';
 
 export type IconoValor = 'pan' | 'parqueadero' | 'mascota' | 'domicilio';
 export type IconoRed = 'facebook' | 'instagram' | 'tiktok';
@@ -25,18 +25,7 @@ export interface RedSocial {
   icono: IconoRed;
 }
 
-export interface ContactoFooter {
-  direccion: string;
-  referencia: string;
-  /** Texto del teléfono. Vacío = no se muestra (el contacto va por WhatsApp). */
-  telefono: string;
-  /** Vacío = no se muestra. */
-  correo: string;
-  horario: { dias: string; horas: string }[];
-  whatsappHref: string;
-}
-
-export const marca = 'Bukë';
+export const marca = negocio.marca;
 export const eslogan = 'Sabores artesanales, para disfrutar todos los días.';
 
 export const valores: Valor[] = [
@@ -46,17 +35,18 @@ export const valores: Valor[] = [
   { titulo: 'Domicilios', texto: 'Llevamos Bukë hasta tu casa u oficina.', icono: 'domicilio' },
 ];
 
-// Rutas absolutas desde la raíz para que funcionen igual en / y en /menu.
+// Rutas absolutas desde la raíz (con barra final) para que funcionen igual en todas las páginas.
 export const columnas: ColumnaFooter[] = [
   {
     titulo: 'Menú',
     enlaces: [
-      { label: 'Ver todo el menú', href: '/menu' },
-      { label: 'Panadería', href: '/menu#panaderia' },
-      { label: 'Desayuno', href: '/menu#desayuno' },
-      { label: 'Tarde', href: '/menu#tarde' },
-      { label: 'Bebidas', href: '/menu#bebidas' },
-      { label: 'Repostería', href: '/menu#reposteria' },
+      { label: 'Ver todo el menú', href: '/menu/' },
+      { label: 'Pan artesanal', href: '/pan-artesanal/' },
+      { label: 'Desayunos', href: '/desayunos/' },
+      { label: 'Almuerzos', href: '/almuerzos/' },
+      { label: 'Tarde', href: '/menu/#tarde' },
+      { label: 'Bebidas', href: '/menu/#bebidas' },
+      { label: 'Repostería', href: '/menu/#reposteria' },
     ],
   },
   {
@@ -64,33 +54,21 @@ export const columnas: ColumnaFooter[] = [
     enlaces: [
       { label: 'Favoritos', href: '/#panaderia' },
       { label: 'Celebraciones', href: '/#celebraciones' },
-      { label: 'Pet friendly', href: '/#mascotas' },
-      { label: 'Ubicación y horarios', href: '/#ubicacion' },
+      { label: 'Pet friendly', href: '/pet-friendly/' },
+      { label: 'Ubicación y horarios', href: '/ubicacion/' },
     ],
   },
 ];
 
-// TODO: reemplazar "#" por las URLs reales de cada red.
-export const redes: RedSocial[] = [
-  { nombre: 'Facebook', href: '#', icono: 'facebook' },
-  { nombre: 'Instagram', href: '#', icono: 'instagram' },
-  { nombre: 'TikTok', href: '#', icono: 'tiktok' },
+// Las redes sin URL en negocio.ts no se muestran.
+const todasLasRedes: RedSocial[] = [
+  { nombre: 'Facebook', href: negocio.redes.facebook, icono: 'facebook' },
+  { nombre: 'Instagram', href: negocio.redes.instagram, icono: 'instagram' },
+  { nombre: 'TikTok', href: negocio.redes.tiktok, icono: 'tiktok' },
 ];
+export const redes = todasLasRedes.filter((r) => r.href);
 
-// Dirección y horarios copiados de la sección "Encuéntranos" de index.astro.
-// TODO: si cambian allá, actualizar también aquí.
-export const contacto: ContactoFooter = {
-  direccion: 'Km 2, Chía, Cundinamarca',
-  referencia: '200 mts antes de C.C. Fontanar',
-  telefono: '', // TODO: teléfono real (hoy solo existe el WhatsApp placeholder en contacto.ts)
-  correo: '', // TODO: correo real
-  horario: [
-    { dias: 'Lunes a jueves', horas: '7:00 a.m. a 7:00 p.m.' },
-    { dias: 'Viernes y sábado', horas: '7:00 a.m. a 8:00 p.m.' },
-    { dias: 'Domingos y festivos', horas: '7:00 a.m. a 7:00 p.m.' },
-  ],
-  whatsappHref: whatsappUrl(contactoWhatsApp.mensajeDomicilio),
-};
+export const whatsappHref = whatsappUrl(mensajes.domicilio);
 
 // Sin enlaces legales: hoy no existen páginas de privacidad ni términos.
 // Cuando existan, agrégalos aquí como { label, href } y el Footer los mostrará.
