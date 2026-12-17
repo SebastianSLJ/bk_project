@@ -37,7 +37,6 @@ export async function productosDe(categoriaId: string): Promise<Producto[]> {
 
 const esPan = (p: Producto) => p.categorias.includes('panaderia');
 
-export const panes = () => productosDe('panaderia');
 
 /** Desayunos sin los panes, que tienen su propia página. */
 export const desayunos = async () => (await productosDe('desayuno')).filter((p) => !esPan(p));
@@ -59,7 +58,7 @@ const NO_SON_ALMUERZO = [
   'brownie-con-helado',
   'migao-buke',
 ];
-// Son de panadería, pero también se piden como plato. Van al final.
+// Son de panadería, pero también se piden como plato. Van al final, en /almuerzos/ y en /pan-artesanal/.
 const PANES_DE_ALMUERZO = ['pastel-de-pollo', 'pastel-de-carne', 'empanada-de-carne', 'empanada-chilena'];
 const PRIMERO = ['lasana-casera', 'crema-de-tomate', 'crema-de-verduras', 'crema-de-auyama', 'quiche', 'hamburguesa', 'choripan'];
 
@@ -71,4 +70,10 @@ export async function almuerzos(): Promise<Producto[]> {
   const platos = tarde.filter((p) => !esPan(p) && !esAdicion(p.nombre) && !NO_SON_ALMUERZO.includes(p.id));
   const rank = (p: Producto) => (PRIMERO.includes(p.id) ? PRIMERO.indexOf(p.id) : PRIMERO.length);
   return [...platos.sort((a, b) => rank(a) - rank(b)), ...tarde.filter((p) => PANES_DE_ALMUERZO.includes(p.id))];
+}
+
+export async function panes(): Promise<Producto[]> {
+  const todos = await productosDe('panaderia');
+  const esPlato = (p: Producto) => PANES_DE_ALMUERZO.includes(p.id);
+  return [...todos.filter((p) => !esPlato(p)), ...todos.filter(esPlato)];
 }

@@ -33,12 +33,23 @@ const btn = 'inline-flex items-center rounded-full px-6 py-3 font-medium';
       </div>
     </div>
 
+    {/* El mapa pesa unos 500 KB: se pide solo cuando está a punto de verse (ver el script de abajo). */}
     <iframe
-      src={mapsEmbedUrl}
+      data-mapa={mapsEmbedUrl}
       title="Mapa de Bukë en Chía"
-      loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
-      class="pointer-events-none h-72 w-full rounded-2xl border-0 md:pointer-events-auto md:h-full md:min-h-96 md:-translate-y-16"
+      class="pointer-events-none h-72 w-full rounded-2xl border-0 bg-wheat/40 md:pointer-events-auto md:h-full md:min-h-96 md:-translate-y-16"
     ></iframe>
   </div>
 </section>
+
+<script>
+  const mapa = document.querySelector<HTMLIFrameElement>('iframe[data-mapa]');
+  if (mapa) {
+    new IntersectionObserver((entradas, observador) => {
+      if (!entradas.some((e) => e.isIntersecting)) return;
+      mapa.src = mapa.dataset.mapa!;
+      observador.disconnect();
+    }, { rootMargin: '100px' }).observe(mapa);
+  }
+</script>

@@ -1,4 +1,6 @@
 ---
+import fuenteTexto from '../../assets/fonts/dm-sans-variable-latin.woff2?url';
+import fuenteTitulos from '../../assets/fonts/bricolage-grotesque-600-latin.woff2?url';
 import { indexable } from '../../data/indexacion';
 import { negocio } from '../../data/negocio';
 
@@ -28,6 +30,8 @@ const bloqueada = noindex || !indexable;
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
+<link rel="preload" href={fuenteTexto} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={fuenteTitulos} as="font" type="font/woff2" crossorigin />
 <meta name="description" content={description} />
 <meta name="robots" content={bloqueada ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
 {!noindex && <link rel="canonical" href={canonical} />}
