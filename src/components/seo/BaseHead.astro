@@ -1,0 +1,55 @@
+---
+import { indexable } from '../../data/indexacion';
+import { negocio } from '../../data/negocio';
+
+export interface Props {
+  /** Único por página, hasta unos 60 caracteres. */
+  title: string;
+  /** Única por página, entre 140 y 160 caracteres. */
+  description: string;
+  /** Imagen de 1200x630 en public/. */
+  imagen?: { src: string; alt: string };
+  tipo?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  imagen = { src: '/og/pan-de-chocolate-buke.jpg', alt: 'Pan de chocolate hojaldrado de Bukë sobre una tabla de madera' },
+  tipo = 'website',
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imagenUrl = new URL(imagen.src, Astro.site).href;
+const bloqueada = noindex || !indexable;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={bloqueada ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+{!noindex && <link rel="canonical" href={canonical} />}
+
+<meta property="og:type" content={tipo} />
+<meta property="og:locale" content="es_CO" />
+<meta property="og:site_name" content={negocio.marca} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imagenUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imagen.alt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imagenUrl} />
+<meta name="twitter:image:alt" content={imagen.alt} />
+
+<meta name="theme-color" content="#f0e4c5" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
