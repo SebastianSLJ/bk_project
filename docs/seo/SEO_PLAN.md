@@ -1,6 +1,6 @@
 # Plan SEO de Buke (Fase 1)
 
-Fecha: 17 de diciembre de 2026. Estado: **pendiente de aprobación**. Nada de este plan está implementado. El diagnóstico está en `SEO_AUDITORIA.md`.
+Fecha: 17 de diciembre de 2026. Estado: **aprobado e implementado** el 17 de diciembre de 2026, salvo `/domicilios/`, que sigue en espera. Se aprobó `www` como dominio principal y WhatsApp como destino de "Domicilios". El resultado está en `SEO_REPORT.md` y lo que falta, en `SEO_PENDIENTES.md`.
 
 ## Recomendación
 
