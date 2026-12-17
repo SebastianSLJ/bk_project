@@ -67,7 +67,7 @@ const link = (text: string) => whatsappUrl(text);
 const generalLink = whatsappUrl('Hola, quiero pedir un bouquet.');
 ---
 
-<!-- Divisor -->
+{/* Divisor */}
 <div class="mx-auto flex max-w-6xl items-center gap-4 px-6" role="separator" aria-hidden="true">
   <span class="h-px flex-1 bg-ink/20"></span>
   <svg class="size-6 shrink-0 text-ink/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="2"/><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="13.5" r="2"/><circle cx="7.5" cy="9" r="2"/><circle cx="16.5" cy="9" r="2"/><path d="M12 15.5V22m0-3c-2-.2-3.5-1.2-4-3m4 1c2-.2 3.5-1.2 4-3"/></svg>
@@ -79,8 +79,8 @@ const generalLink = whatsappUrl('Hola, quiero pedir un bouquet.');
     <h2 id="catalogo-title" class="font-display text-balance text-3xl font-semibold tracking-tight text-ink md:text-5xl">
       Descubre Nuestros Ramos
     </h2>
-    <!-- En móvil el tamaño escala con el ancho para que "Para regalar… sorprender." quepa en una sola línea (~24em). -->
-    <p class="mx-auto mt-4 max-w-xl text-[clamp(0.75rem,calc((100vw-3rem)/24),1rem)] leading-relaxed text-ink/80 md:text-lg">
+    {/* En móvil el tamaño escala con el ancho para que "Para regalar… sorprender." quepa en una sola línea (~24em). */}
+    <p class="mx-auto mt-4 max-w-xl text-[clamp(0.75rem,calc((100vw-3rem)/24),1rem)] leading-relaxed text-ink/85 md:text-lg">
      Para regalar, compartir o simplemente sorprender. <br/> -Puedes recoger en Bukë o recibir en casa-
     </p>
 
@@ -101,32 +101,32 @@ const generalLink = whatsappUrl('Hola, quiero pedir un bouquet.');
     class="mt-8 lg:mt-10">
     {tabs.map((t, ti) => (
       <div data-group={t.id} hidden={ti !== 0}>
-        <!-- Móvil: carrusel snap (72%). ≥640px: grid de 3 columnas -->
+        {/* Móvil: carrusel snap (72%). ≥640px: grid de 3 columnas */}
         <ul data-track
           class="mx-auto flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 py-2 [scrollbar-width:none] sm:flex sm:flex-wrap sm:justify-center sm:gap-6 sm:overflow-visible sm:px-6 lg:gap-x-12 [&::-webkit-scrollbar]:hidden">
           {t.items.map((p, i) => (
             <li class="basis-[50%] shrink-0 snap-start sm:w-[calc((100%-3rem)/3)] sm:basis-auto lg:w-[calc((100%-6rem)/3)]" style={`--d:${i * 100}ms`}>
               <a href={link(`Hola, quiero ${t.article} ${t.noun} ${p.name}`)} target="_blank" rel="noopener noreferrer"
                 class="group block text-center text-ink focus-visible:outline-3 focus-visible:outline-offset-6 focus-visible:outline-clay">
-                <!-- IMPORTANTE: ningún ancestro del <img> (a, div, li, ul, panel, section) puede crear contexto de
+                {/* IMPORTANTE: ningún ancestro del <img> (a, div, li, ul, panel, section) puede crear contexto de
                      apilamiento (opacity<1, translate/scale/transform, filter, will-change, isolation, z-index),
                      o mix-blend-multiply deja de fundir el blanco con el fondo. Las animaciones van en el propio
                      <img>, el nombre y el precio (ver <style> al final).
                      iOS Safari: el carrusel (overflow-x:auto) se compone en su propia capa y aísla el blend, así que
                      el multiply no "ve" el fondo de la sección y el blanco queda visible. Por eso el contenedor del
-                     <img> lleva su propio bg-paper: el img se funde con ese fondo, que siempre está dentro del grupo. -->
+                     <img> lleva su propio bg-paper: el img se funde con ese fondo, que siempre está dentro del grupo. */}
                 <div class="mx-auto flex aspect-[4/5] w-full max-w-[13rem] items-center justify-center bg-paper">
                   <Image src={p.imagen} alt={p.alt} width={720} height={900} loading="lazy" class="cat-img size-full object-contain mix-blend-multiply sm:group-hover:scale-[1.03]" />
                 </div>
                 <span class="mt-6 block">
                   <span class="cat-name font-display text-xl font-semibold leading-snug tracking-tight [background:linear-gradient(currentColor,currentColor)_0_100%/0_1px_no-repeat] pb-[3px] group-hover:bg-[length:100%_1px] group-focus-visible:bg-[length:100%_1px]">{p.name}</span>
                 </span>
-                <span class="cat-price mt-1.5 block text-sm leading-snug text-ink/80">{p.price}</span>
+                <span class="cat-price mt-1.5 block text-sm leading-snug text-ink/85">{p.price}</span>
               </a>
             </li>
           ))}
         </ul>
-        <!-- Puntos (solo móvil), uno por producto -->
+        {/* Puntos (solo móvil), uno por producto */}
         <div class="mt-5 flex justify-center gap-2 sm:hidden" aria-hidden="true" data-dots>
           {t.items.map((_, i) => (
             <i class:list={['block size-1.5 rounded-full transition-colors duration-200', i === 0 ? 'bg-ink' : 'bg-wheat']}></i>
@@ -136,7 +136,7 @@ const generalLink = whatsappUrl('Hola, quiero pedir un bouquet.');
     ))}
   </div>
 
-  <p class="mt-8 px-6 text-xs text-ink/80 lg:mt-10">Los colores y disponibilidad pueden variar según el día.</p>
+  <p class="mt-8 px-6 text-xs text-ink/85 lg:mt-10">Los colores y disponibilidad pueden variar según el día.</p>
 
   <div class="mt-5 flex justify-center px-6">
     <a href={generalLink} target="_blank" rel="noopener noreferrer"

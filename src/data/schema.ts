@@ -65,13 +65,16 @@ export const migasSchema = (nombre: string, ruta: string, site: URL) => ({
   ],
 });
 
-/** Carta completa. Un producto que está en varias categorías solo se describe en la primera. */
+/** Carta completa. Un producto que está en varias categorías solo se describe en la más específica (la de menos productos). */
 export async function menuSchema(site: URL) {
-  const incluidos = new Set<string>();
+  const grupos = await Promise.all(categorias.map(async (c) => ({ ...c, productos: await productosDe(c.id) })));
+  const seccionDe = new Map<string, string>();
+  for (const g of [...grupos].sort((a, b) => a.productos.length - b.productos.length)) {
+    for (const p of g.productos) if (!seccionDe.has(p.id)) seccionDe.set(p.id, g.id);
+  }
   const secciones: Record<string, unknown>[] = [];
-  for (const c of categorias) {
-    const items = (await productosDe(c.id)).filter((p) => !incluidos.has(p.id));
-    items.forEach((p) => incluidos.add(p.id));
+  for (const c of grupos) {
+    const items = c.productos.filter((p) => seccionDe.get(p.id) === c.id);
     if (items.length === 0) continue;
     secciones.push({
       '@type': 'MenuSection',

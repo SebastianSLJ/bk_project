@@ -62,9 +62,9 @@ const opciones = [
 
   <main id="top" class="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-6 sm:pt-14">
     <div class="mb-12 text-center sm:mb-16">
-      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-clay">¡Nuestro arte es provocar!</p>
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-clay-dark">¡Nuestro arte es provocar!</p>
       <h1 class="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">Menú de Bukë</h1>
-      <p class="mx-auto mt-1 max-w-xl text-xs leading-relaxed text-ink/75 sm:text-base">
+      <p class="mx-auto mt-1 max-w-xl text-xs leading-relaxed text-ink/85 sm:text-base">
         Cada receta nace de ingredientes artesanales, <br /> dedicación y el gusto por hacer las cosas bien.<br />
         Descubre todo lo que tenemos para ti...
       </p>
@@ -78,7 +78,7 @@ const opciones = [
               <h2 id={`${category.id}-title`} class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
                 {category.title}
               </h2>
-              <p class="mt-2 text-sm text-ink/70 sm:text-base">{category.description}</p>
+              <p class="mt-2 text-sm text-ink/85 sm:text-base">{category.description}</p>
             </div>
             <a href="#top" class="text-sm font-medium underline decoration-ink/40 underline-offset-4 hover:decoration-ink">
               Volver arriba
@@ -86,8 +86,8 @@ const opciones = [
           </div>
 
           <ul class="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3">
-            {category.items.map((product) => (
-              <ProductCard nombre={product.nombre} precio={product.precio} descripcion={product.descripcion} imagen={product.imagen} />
+            {category.items.map((product, i) => (
+              <ProductCard nombre={product.nombre} precio={product.precio} descripcion={product.descripcion} imagen={product.imagen} prioridad={index === 0 && i < 2} />
             ))}
           </ul>
         </section>

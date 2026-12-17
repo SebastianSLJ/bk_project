@@ -37,7 +37,7 @@ const formatoPrecio = new Intl.NumberFormat('es-CO', {
   </div>
   <div class="flex min-h-36 flex-col p-3 sm:min-h-40 sm:p-5">
     <h3 class="font-display text-base leading-snug font-semibold sm:text-xl">{nombre}</h3>
-    {descripcion && <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink/75 sm:text-sm">{descripcion}</p>}
+    {descripcion && <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink/85 sm:text-sm">{descripcion}</p>}
     <p class="mt-auto pt-3 text-sm font-bold sm:text-base">{formatoPrecio.format(precio)}</p>
   </div>
 </li>

@@ -5,7 +5,7 @@ import JsonLd from '../components/seo/JsonLd.astro';
 import PetFriendly from '../components/PetFriendly.astro';
 import Ubicacion from '../components/Ubicacion.astro';
 import BouquetsCatalogo from '../components/BouquetsCatalogo.astro';
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import heroVertical from '../images/hero/vertical_image.png';
 import heroTopLeft from '../images/hero/topleft_herp.png';
 import heroBottomLeft from '../images/hero/bottomleft_hero.jpg';
@@ -45,7 +45,7 @@ const menu = [
 const bakery = [
   { name: 'Pan de Chocolate', note: 'Hojaldre perfecto, textura delicadamente crujiente y nuestro chocolate que se descubre en cada mordisco.', image: panChocolate, alt: 'Pan de chocolate entero y otro partido que deja ver el relleno, sobre una tabla de madera', focus: '50% 40%' },
   { name: 'Lasagna Casera', note: 'Preparada con dedicación y espíritu casero.', image: lasagna, alt: 'Lasagna gratinada con albahaca fresca en una fuente blanca', focus: '50% 40%' },
-  { name: 'Pan Granja', note: 'Una hogaza para quienes disfrutan el pan en su versión más artesanal.', image: panGranja, alt: 'Hogazas de pan granja sobre una tabla de madera, junto a un frasco de miel', focus: '50% 50%' },
+  { name: 'Pan Granja', note: 'Una hogaza para quienes disfrutan el pan en su versión más artesanal.', image: panGranja, alt: 'Hogazas de pan granja sobre una tabla de madera, junto a una botella y una salsera', focus: '50% 50%' },
   { name: 'Cheesecakes', note: 'Hecho para ser recordado.', image: cheesecake, alt: 'Porción de cheesecake de arándanos junto a una taza de café', focus: '50% 45%' },
 ];
 
@@ -88,7 +88,7 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
         <span class="block">Para Disfrutar</span>
         <span class="block">Todos los Días.</span>
       </h1>
-      <p class="mt-5 max-w-sm text-lg text-ink/80">
+      <p class="mt-5 max-w-sm text-lg text-ink/85">
         Ven por un desayuno, un café después de entrenar, unas onces para la oficina o tus productos favoritos para casa, ¡todo en un mismo lugar!  
       </p>
 
@@ -128,26 +128,14 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
     </div>
 
     <div class="grid h-80 grid-cols-2 grid-rows-2 gap-3 md:h-[30rem] md:gap-4">
-      <Image src={heroVertical} alt="Dos panaderos de Bukë sosteniendo hogazas de pan recién horneado" loading="eager" class="row-span-2 h-full w-full rounded-2xl object-cover" />
-      <Image src={heroTopLeft} alt="Fachada de Bukë al atardecer, con personas entrando" class="h-full w-full rounded-2xl object-cover" />
-      <Image src={heroBottomLeft} alt="Bandejas de croissants recién horneados" class="h-full w-full rounded-2xl object-cover" />
+      <Picture src={heroVertical} formats={['avif', 'webp']} widths={[240, 360, 540, 720]} sizes="(min-width: 768px) 18.5rem, 50vw" alt="Dos panaderos de Bukë sosteniendo hogazas de pan recién horneado" loading="eager" fetchpriority="high" pictureAttributes={{ class: 'row-span-2 min-h-0' }} class="h-full w-full rounded-2xl object-cover" />
+      <Picture src={heroTopLeft} formats={['avif', 'webp']} widths={[240, 360, 540, 720]} sizes="(min-width: 768px) 18.5rem, 50vw" alt="Fachada de Bukë al atardecer, con personas entrando" loading="eager" pictureAttributes={{ class: 'min-h-0' }} class="h-full w-full rounded-2xl object-cover" />
+      <Picture src={heroBottomLeft} formats={['avif', 'webp']} widths={[240, 360, 540, 720]} sizes="(min-width: 768px) 18.5rem, 50vw" alt="Bandejas de croissants recién horneados" loading="eager" pictureAttributes={{ class: 'min-h-0' }} class="h-full w-full rounded-2xl object-cover" />
     </div>
   </div>
 </section>
 
-<style is:global>
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-arch-img {
-      animation: arch-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    }
-  }
-  @keyframes arch-rise {
-    from { clip-path: inset(100% 0 0 0); }
-    to { clip-path: inset(0); }
-  }
-</style>
-
-    <!-- Cinta Opciones de comida -->
+    {/* Cinta Opciones de comida */}
     <div class="bg-paper" role="separator" aria-hidden="true">
       <div class="mx-auto flex max-w-6xl items-center gap-4 px-6 pb-2">
         <span class="h-px flex-1 bg-ink/20"></span>
@@ -170,7 +158,7 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
       </div>
     </section>
 
-    <!-- Divisor: antojos / favoritos -->
+    {/* Divisor: antojos / favoritos */}
     <div class="bg-paper md:pt-6" role="separator" aria-hidden="true">
       <div class="mx-auto flex max-w-6xl items-center gap-4 px-6">
         <span class="h-px flex-1 bg-ink/20"></span>
@@ -182,7 +170,7 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
     <section id="panaderia" class="bg-paper py-10 md:py-12">
       <div class="mx-auto max-w-6xl px-6">
         <h2 class="font-display max-w-2xl text-3xl font-semibold tracking-tight md:text-5xl">Favoritos de Bukë</h2>
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink/80 md:text-lg">
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink/85 md:text-lg">
           Una selección de nuestros imprescindibles,
           hechos para disfrutar una y otra vez
         </p>
@@ -190,10 +178,11 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
         <ul class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {bakery.map((b) => (
             <li class="relative aspect-[4/5] overflow-hidden rounded-2xl border-[0px] border-ink shadow-[0_1px_3px_rgb(104_67_42/0.2),0_6px_18px_rgb(104_67_42/0.12)] lg:aspect-[2/3]">
-              <Image
+              <Picture
                 src={b.image}
+                formats={['avif', 'webp']}
                 alt={b.alt}
-                widths={[400, 800, 1200]}
+                widths={[400, 640, 800, 1200]}
                 sizes="(min-width: 1024px) 17rem, (min-width: 640px) 50vw, 100vw"
                 class="absolute inset-0 h-full w-full object-cover"
                 style={`object-position:${b.focus}`}
@@ -209,7 +198,7 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
       </div>
     </section>
 
-    <!-- Divisor: favoritos / celebraciones -->
+    {/* Divisor: favoritos / celebraciones */}
     <div class="bg-paper" role="separator" aria-hidden="true">
       <div class="mx-auto flex max-w-6xl items-center gap-4 px-6">
         <span class="h-px flex-1 bg-ink/20"></span>
@@ -218,7 +207,7 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
       </div>
     </div>
 
-    <!-- Celebraciones -->
+    {/* Celebraciones */}
     <section id="celebraciones" class="bg-paper py-14 md:py-12">
       <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-[0.9fr_1.1fr] md:gap-12">
         <div>
@@ -226,7 +215,7 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
           <h2 class="font-display max-w-xl text-4xl leading-tight font-semibold tracking-tight md:text-5xl">
             Celebra tus mejores momentos en Bukë
           </h2>
-          <p class="mt-5 max-w-sm text-lg leading-relaxed text-ink/80">
+          <p class="mt-5 max-w-sm text-lg leading-relaxed text-ink/85">
             ¿Una reunión de equipo, un cumpleaños o un encuentro con amigos? En Bukë encontrarás un ambiente acogedor, propuestas artesanales y atención personalizada para disfrutar de cada ocasión. 
           </p>
 
@@ -253,15 +242,15 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
 
         <div class="grid aspect-[1/1.05] grid-cols-2 grid-rows-[1.1fr_1fr] gap-3 sm:gap-4 md:aspect-auto md:h-[34rem]">
           <figure class="relative col-span-2 overflow-hidden rounded-2xl">
-            <Image src={momentTop} alt="Variedad de panadería artesanal recién horneada" class="h-full w-full -translate-x--15 scale-100 object-cover" />
+            <Picture src={momentTop} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 1152px) 37rem, (min-width: 768px) 52vw, 100vw" alt="Grupo de amigos celebrando un cumpleaños con torta y globos en una mesa de Bukë" class="h-full w-full -translate-x--15 scale-100 object-cover" />
             
           </figure>
           <figure class="relative overflow-hidden rounded-2xl">
-            <Image src={momentLeft} alt="Pan de banano preparado para compartir" class="h-full w-full object-cover" />
+            <Picture src={momentLeft} formats={['avif', 'webp']} widths={[320, 480, 800]} sizes="(min-width: 1152px) 18.5rem, (min-width: 768px) 26vw, 50vw" alt="Equipos de trabajo reunidos en las mesas al aire libre de Bukë" class="h-full w-full object-cover" />
             
           </figure>
           <figure class="relative overflow-hidden rounded-2xl">
-            <Image src={momentBottom} alt="Rollos de canela para acompañar una reunión" class="h-full w-full object-cover" />
+            <Picture src={momentBottom} formats={['avif', 'webp']} widths={[320, 480, 800]} sizes="(min-width: 1152px) 18.5rem, (min-width: 768px) 26vw, 50vw" alt="Niños con uniforme de colegio desayunando en la terraza cubierta de Bukë" class="h-full w-full object-cover" />
             
           </figure>
         </div>
@@ -272,7 +261,7 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
 
     <BouquetsCatalogo />
 
-    <!-- Divisor -->
+    {/* Divisor */}
     <div class="mx-auto flex max-w-6xl items-center gap-4 px-6" role="separator" aria-hidden="true">
       <span class="h-px flex-1 bg-ink/20"></span>
       <svg class="size-6 shrink-0 text-ink/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c0-3.3 4-6 9-6s9 2.7 9 6v8H3v-8Zm0 3h18m-13-3v2m4-3v2m4-2v2" /></svg>

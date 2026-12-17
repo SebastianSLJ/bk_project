@@ -10,14 +10,14 @@ const btn = 'inline-flex items-center rounded-full px-6 py-3 font-medium';
   <div class="mt-10 grid gap-8 md:grid-cols-[1fr_1.2fr] md:gap-12">
     <div>
       <h3 class="font-display text-2xl font-semibold">{negocio.sede}</h3>
-      <p class="mt-2 text-ink/70">{direccionVisible}</p>
-      <p class="text-sm text-ink/50">{negocio.referencia}</p>
-      <p class="mt-2 text-ink/70">Teléfono: <a href={telUrl} class="font-medium text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink">{negocio.telefonoVisible}</a></p>
+      <p class="mt-2 text-ink/85">{direccionVisible}</p>
+      <p class="text-sm text-ink/85">{negocio.referencia}</p>
+      <p class="mt-2 text-ink/85">Teléfono: <a href={telUrl} class="font-medium text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink">{negocio.telefonoVisible}</a></p>
 
       <dl class="mt-6 divide-y divide-ink/20 border-y border-ink/20">
         {negocio.horarios.map((h) => (
           <div class="flex items-baseline justify-between gap-4 py-3">
-            <dt class="text-ink/70">{h.etiqueta}</dt>
+            <dt class="text-ink/85">{h.etiqueta}</dt>
             <dd class="font-medium whitespace-nowrap">{rangoHoras(h)}</dd>
           </div>
         ))}
