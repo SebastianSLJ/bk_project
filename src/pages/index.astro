@@ -1,11 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
 import PetFriendly from '../components/PetFriendly.astro';
 import Ubicacion from '../components/Ubicacion.astro';
 import BouquetsCatalogo from '../components/BouquetsCatalogo.astro';
-import logoImage from '../images/45.png';
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import heroVertical from '../images/hero/vertical_image.png';
 import heroTopLeft from '../images/hero/topleft_herp.png';
 import heroBottomLeft from '../images/hero/bottomleft_hero.jpg';
@@ -17,21 +17,28 @@ import lasagna from '../images/favorites/lasagna-casera.jpg';
 import panGranja from '../images/favorites/pan-granja.jpg';
 import cheesecake from '../images/favorites/cheesecake.jpg';
 
-import { mapsUrl, negocio, whatsappUrl } from '../data/negocio';
-import { categorias } from '../data/categorias.mjs';
+import { mapsUrl, whatsappUrl } from '../data/negocio';
+import { icons } from '../data/iconos';
+import { sitioSchema } from '../data/schema';
 
-const brand = negocio.marca;
-const announcement = ['Parqueadero gratuito', 'Desayunos', 'Brunch', 'Almuerzo', 'Repostería', 'Domicilios', 'Pet Friendly'];
-const announcementLabel = announcement.join(', ');
-// Categorías del desplegable: las mismas de /menu (se omiten las que no tienen productos disponibles).
-const disponibles = await getCollection('productos', ({ data }) => data.disponible);
-const menuCategorias = categorias.filter((c) => disponibles.some((p) => p.data.categorias.includes(c.id)));
+// Desplegable: los momentos del día y las categorías que solo están en /menu/.
+const enlacesMenu = [
+  { label: 'Panadería', href: '/pan-artesanal/', icon: 'bread' },
+  { label: 'Desayunos', href: '/desayunos/', icon: 'sunrise' },
+  { label: 'Almuerzos', href: '/almuerzos/', icon: 'lunch' },
+  { label: 'Tarde', href: '/menu/#tarde', icon: 'coffee' },
+  { label: 'Bebidas', href: '/menu/#bebidas', icon: 'drink' },
+  { label: 'Repostería', href: '/menu/#reposteria', icon: 'dessert' },
+  { label: 'Ver todo el menú', href: '/menu/', separador: true },
+  { label: 'Pet Friendly', href: '/pet-friendly/', icon: 'paw', separador: true },
+  { label: 'Cómo llegar', href: '/ubicacion/', icon: 'pin' },
+];
 
 const menu = [
-  { id: 'panaderia', label: 'Panadería', icon: 'bread' },
-  { id: 'desayuno', label: 'Desayuno', icon: 'sunrise' },
-  { id: 'tarde', label: 'Almuerzo', icon: 'lunch' },
-  { id: 'tarde', label: 'Tarde', icon: 'coffee' },
+  { href: '/pan-artesanal/', label: 'Panadería', icon: 'bread' },
+  { href: '/desayunos/', label: 'Desayuno', icon: 'sunrise' },
+  { href: '/almuerzos/', label: 'Almuerzo', icon: 'lunch' },
+  { href: '/menu/#tarde', label: 'Tarde', icon: 'coffee' },
 ];
 
 // focus: parte de la foto que se conserva al recortar (horizontal vertical).
@@ -49,28 +56,8 @@ const celebrationFeatures = [
   { label: 'Ideal para grupos y eventos', icon: 'groups' },
 ];
 
-const icons = {
-  sunrise: '<circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42m12.72-12.72 1.42-1.42"/>',
-  lunch: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20m14-7V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
-  coffee: '<path d="M10 2v2m4-2v2M4 8h15v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Zm15 2h1a2 2 0 1 1 0 4h-1M2 22h20"/>',
-  terrace: '<path d="M3 11h18L12 3 3 11Zm9 0v10m-5 0h10M5 11l-2 10m16-10 2 10"/>',
-  bread: '<path d="M3 10c0-3.3 4-6 9-6s9 2.7 9 6v8H3v-8Zm0 3h18m-13-3v2m4-3v2m4-2v2"/>',
-  service: '<path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/>',
-  groups: '<path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/>',
-  // groups: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20v-1a7 7 0 0 1 14 0v1m1-5a5 5 0 0 1 5 5"/>',
-  menu: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
-  delivery: '<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>',
-  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
-  drink: '<path d="M5 3h14l-1.5 17a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1L5 3Zm.5 5h13"/>',
-  dessert: '<path d="M4 10h16l-2 10H6L4 10Zm-1 0a9 9 0 0 1 18 0M12 2v2m-5 0 1 2m9-2-1 2"/>',
-  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
-  cake: '<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20M7 8v3m5-3v3m5-3v3M7 4h.01M12 4h.01M17 4h.01"/>',
-  pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
-};
-
-
 const quick = [
-  { label: 'Ver menú', href: '/menu', icon: 'menu' },
+  { label: 'Ver menú', href: '/menu/', icon: 'menu' },
   { label: 'Domicilios', href: whatsappUrl(), icon: 'delivery', external: true },
   { label: 'Horarios', href: '#ubicacion', icon: 'clock' },
   { label: 'Cómo llegar', href: mapsUrl, icon: 'pin', external: true },
@@ -78,62 +65,25 @@ const quick = [
 
 const primaryActions = quick.slice(0, 2);   // Ver menú, Domicilios
 const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
-
-
-
 ---
-<Layout title={`${brand} | Panadería, café y repostería en Chía`} description="Pan de masa madre, café y repostería hechos cada día. Reserva tu mesa o pide para llevar.">
-  <header class="sticky top-0 z-30 border-b border-ink/10 bg-paper text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
-    <div class="announcement-ribbon" role="region" aria-label={announcementLabel}>
-      <div class="announcement-track" aria-hidden="true">
-        {Array.from({ length: 4 }).map(() => (
-          <div class="announcement-group">
-            {announcement.map((item) => (
-              <span class="announcement-item">{item}</span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-    <nav class="relative mx-auto flex min-h-16 md:min-h-24 max-w-6xl items-center justify-between px-4 py-2 md:px-6" aria-label="Principal">
-      <div class="relative flex min-w-0 items-center justify-self-start">
-        <button id="mobile-menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-menu" class="flex size-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-ink/10">
-          <span class="flex w-5 flex-col gap-1.5" aria-hidden="true">
-            <span class="h-0.5 w-full bg-current"></span>
-            <span class="h-0.5 w-full bg-current"></span>
-            <span class="h-0.5 w-full bg-current"></span>
-          </span>
-        </button>
-        <ul 
-          id="primary-menu" 
-          class="absolute left-0 top-[calc(100%+0.75rem)] z-40 hidden min-w-52 flex-col gap-1 rounded-lg border border-ink/10 bg-paper p-2 text-ink shadow-lg"
-        >
-          {menuCategorias.map((c) => (
-            <li>
-              <a href={`/menu#${c.id}`} class="flex items-center gap-3 rounded px-3 py-2 font-medium hover:bg-ink/10">
-                <span class="flex size-8 shrink-0 items-center justify-center rounded-full border border-current">
-                  <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[c.icon]} />
-                </span>
-                {c.label}
-              </a>
-            </li>
-          ))}
-          <li class="mt-1 border-t border-ink/15 pt-1"><a href="/menu" class="block rounded px-3 py-3 font-medium hover:bg-ink/10">Ver todo el menú</a></li>
-        </ul>
-      </div>
-      <!-- image logo -->
-      <a href="#" aria-label={brand} class="absolute left-1/2 top-1/2 flex h-auto w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center md:w-35">
-      <Image src={logoImage} alt={brand} class="block h-auto w-full object-contain" />
-      </a>
-      <a href="#" aria-label="Ver menú" class="inline-flex min-h-11 items-center rounded-full bg-ink px-2 py-2 text-xs font-medium text-paper sm:px-5 sm:text-base">Domicilios</a>
-    </nav>
-  </header>
+<Layout
+  title="Panadería y café en Chía | Bukë, artesanos del pan"
+  description="Pan artesanal recién horneado, desayunos, almuerzos, café y repostería en Chía. Ven con tu mascota, parquea gratis o pide a domicilio por WhatsApp."
+>
+  <JsonLd datos={sitioSchema(Astro.site!)} />
+  <Header
+    fijo
+    logoHref="/"
+    cinta={['Parqueadero gratuito', 'Desayunos', 'Brunch', 'Almuerzo', 'Repostería', 'Domicilios', 'Pet Friendly']}
+    enlaces={enlacesMenu}
+  />
 
   <main>
   <section class="bg-paper">
   <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-8 pb-14 sm:px-6 md:grid-cols-[5fr_7fr] md:gap-16 md:py-16">
     <div>
       <h1 class="max-w-md font-display text-[clamp(2.75rem,9vw,4.5rem)] leading-[0.98] font-semibold tracking-[-0.045em]">
+        <span class="mb-3 block font-sans text-sm leading-normal uppercase tracking-[0.2em] text-clay-dark">Panadería y café en Chía</span>
         <span class="block">Sabores Artesanales,</span>
         <span class="block">Para Disfrutar</span>
         <span class="block">Todos los Días.</span>
@@ -197,8 +147,6 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
   }
 </style>
 
-
-
     <!-- Cinta Opciones de comida -->
     <div class="bg-paper" role="separator" aria-hidden="true">
       <div class="mx-auto flex max-w-6xl items-center gap-4 px-6 pb-2">
@@ -212,8 +160,8 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
       <div class="mx-auto max-w-6xl px-6 py-10 md:py-6">
       <h2 class="text-center font-display text-3xl font-semibold tracking-tight md:text-5xl">¿Qué se te antoja ahora?</h2>
       <nav aria-label="Explorar el menú por momento del día" class="mx-auto mt-8 grid max-w-sm grid-cols-2 gap-2 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center">
-        {menu.map((m, i) => (
-          <a href={`/menu#${m.id}`} class="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border-2 border-ink px-3 py-2 font-medium sm:w-45 sm:px-5 transition-colors hover:bg-ink hover:text-paper">
+        {menu.map((m) => (
+          <a href={m.href} class="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border-2 border-ink px-3 py-2 font-medium sm:w-45 sm:px-5 transition-colors hover:bg-ink hover:text-paper">
             <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[m.icon]} />
             <span>{m.label}</span>
           </a>
@@ -238,6 +186,7 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
           Una selección de nuestros imprescindibles,
           hechos para disfrutar una y otra vez
         </p>
+        <p class="mt-3"><a href="/pan-artesanal/" class="inline-flex min-h-11 items-center font-medium underline decoration-ink/40 underline-offset-4 hover:decoration-ink">Conoce nuestro pan artesanal</a></p>
         <ul class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {bakery.map((b) => (
             <li class="relative aspect-[4/5] overflow-hidden rounded-2xl border-[0px] border-ink shadow-[0_1px_3px_rgb(104_67_42/0.2),0_6px_18px_rgb(104_67_42/0.12)] lg:aspect-[2/3]">
@@ -335,27 +284,3 @@ const secondaryActions = quick.slice(2);    // Horarios, Cómo llegar
   </main>
 
 </Layout>
-
-<script>
-  const menuToggle = document.querySelector<HTMLButtonElement>('#mobile-menu-toggle');
-  const primaryMenu = document.querySelector<HTMLUListElement>('#primary-menu');
-
-  const closeMenu = () => {
-    primaryMenu?.classList.add('hidden');
-    menuToggle?.setAttribute('aria-expanded', 'false');
-    menuToggle?.setAttribute('aria-label', 'Abrir menú');
-  };
-
-  menuToggle?.addEventListener('click', () => {
-    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!isExpanded));
-    menuToggle.setAttribute('aria-label', isExpanded ? 'Abrir menú' : 'Cerrar menú');
-    primaryMenu?.classList.toggle('hidden', isExpanded);
-  });
-
-  primaryMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
-  });
-
-</script>

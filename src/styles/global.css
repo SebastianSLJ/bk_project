@@ -6,6 +6,7 @@
   --color-wheat: #ddc8a8;
   --color-crust: #62694f;
   --color-clay: #a85f43;
+  --color-clay-dark: #964f35; /* clay para texto pequeño: contraste 4,8 sobre paper */
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }

@@ -1,0 +1,23 @@
+---
+// Serializa un objeto de schema.org. Detiene el build si el objeto está incompleto.
+interface Props {
+  datos: Record<string, unknown>;
+}
+
+const { datos } = Astro.props;
+
+const revisar = (valor: unknown, ruta: string) => {
+  if (valor === undefined || valor === null || valor === '' || Number.isNaN(valor)) {
+    throw new Error(`[JsonLd] ${String(datos['@type'])}: "${ruta}" está vacío.`);
+  }
+  if (typeof valor === 'object') {
+    for (const [clave, v] of Object.entries(valor)) revisar(v, ruta ? `${ruta}.${clave}` : clave);
+  }
+};
+if (!datos['@type']) throw new Error('[JsonLd] Falta @type.');
+revisar(datos, '');
+
+// "<" escapado para que ningún texto pueda cerrar la etiqueta <script>.
+const json = JSON.stringify({ '@context': 'https://schema.org', ...datos }).replace(/</g, '\\u003c');
+---
+<script is:inline type="application/ld+json" set:html={json} />

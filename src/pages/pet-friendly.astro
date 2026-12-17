@@ -1,0 +1,46 @@
+---
+import Acciones from '../components/Acciones.astro';
+import Header from '../components/Header.astro';
+import Migas from '../components/Migas.astro';
+import PetFriendly from '../components/PetFriendly.astro';
+import Layout from '../layouts/Layout.astro';
+import { mensajes, negocio, rangoHoras, whatsappUrl } from '../data/negocio';
+---
+<Layout
+  title="Café y panadería pet friendly en Chía | Bukë"
+  description="Ven con tu mascota a Bukë: terraza al aire libre, agua y snacks especiales para consentirla mientras disfrutas un desayuno o un café en Chía."
+>
+  <Header fijo />
+
+  <main>
+    <div class="mx-auto max-w-6xl px-6 pt-4">
+      <Migas nombre="Pet friendly" />
+      <h1 class="mt-6 font-display text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">Café pet friendly en Chía</h1>
+      <p class="mt-4 mb-10 max-w-2xl text-base leading-relaxed text-ink/85 md:text-lg">
+        ¿Sales a caminar con tu perro y se te antoja un café? Ven con él. Estas son algunas de las mascotas que ya nos visitaron.
+      </p>
+    </div>
+
+    <PetFriendly titulo="Tu mejor amigo también es bienvenido" />
+
+    <section aria-labelledby="visita-title" class="mx-auto max-w-6xl px-6 pb-14">
+      <h2 id="visita-title" class="font-display text-3xl font-semibold tracking-tight md:text-5xl">Planea tu visita</h2>
+      <dl class="mt-6 max-w-xl divide-y divide-ink/20 border-y border-ink/20">
+        {negocio.horarios.map((h) => (
+          <div class="flex items-baseline justify-between gap-4 py-3">
+            <dt class="text-ink/85">{h.etiqueta}</dt>
+            <dd class="font-medium whitespace-nowrap">{rangoHoras(h)}</dd>
+          </div>
+        ))}
+      </dl>
+      <Acciones
+        class="mt-8"
+        acciones={[
+          { label: 'Cómo llegar', href: '/ubicacion/' },
+          { label: 'Ver los desayunos', href: '/desayunos/' },
+          { label: 'Reservar por WhatsApp', href: whatsappUrl(mensajes.reserva), external: true },
+        ]}
+      />
+    </section>
+  </main>
+</Layout>

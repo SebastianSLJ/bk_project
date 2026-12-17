@@ -1,0 +1,19 @@
+---
+import PaginaProductos from '../components/PaginaProductos.astro';
+import { panes } from '../utils/menu';
+---
+<PaginaProductos
+  title="Pan artesanal en Chía, horneado a diario | Bukë"
+  description="Pan de granja, baguette, croissant de almendra, pandebono, almojábana y más de 30 productos de panadería artesanal, horneados a diario en Bukë, Chía."
+  nombre="Pan artesanal"
+  antetitulo="Horneado a diario"
+  h1="Pan artesanal en Chía"
+  intro="Hogazas, baguettes y panes de molde para la casa; croissants y hojaldres para acompañar el café; pandebono, almojábana y pan de yuca para las onces. Todo sale de nuestro horno cada día."
+  h2="Panes, hojaldres y precios"
+  productos={await panes()}
+  relacionadas={[
+    { label: 'Ver los desayunos', href: '/desayunos/' },
+    { label: 'Ver los almuerzos', href: '/almuerzos/' },
+    { label: 'Ver el menú completo', href: '/menu/' },
+  ]}
+/>

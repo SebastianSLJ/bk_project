@@ -1,0 +1,20 @@
+---
+import PaginaProductos from '../components/PaginaProductos.astro';
+import { almuerzos } from '../utils/menu';
+---
+<PaginaProductos
+  title="Almuerzos caseros en Chía | Bukë"
+  description="Lasaña casera, cremas, quiche, hamburguesa, choripán y sánduches para almorzar en Chía sin afán. Mira los platos y precios de Bukë y ven cuando quieras."
+  imagen={{ src: '/og/lasagna-casera-buke.jpg', alt: 'Lasaña casera gratinada de Bukë con albahaca fresca' }}
+  nombre="Almuerzos"
+  antetitulo="Sabores caseros, sin afán"
+  h1="Almuerzos en Chía"
+  intro="Lasaña casera, cremas, quiche y sánduches, o un buen calentado si prefieres lo de siempre. Ven a almorzar con tu familia o con tu equipo de trabajo: el parqueadero es gratis."
+  h2="Platos y precios"
+  productos={await almuerzos()}
+  relacionadas={[
+    { label: 'Ver los desayunos', href: '/desayunos/' },
+    { label: 'Algo dulce para cerrar', href: '/menu/#reposteria' },
+    { label: 'Ver el menú completo', href: '/menu/' },
+  ]}
+/>

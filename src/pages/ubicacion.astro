@@ -1,0 +1,28 @@
+---
+import Header from '../components/Header.astro';
+import Migas from '../components/Migas.astro';
+import Ubicacion from '../components/Ubicacion.astro';
+import Layout from '../layouts/Layout.astro';
+
+const enlace = 'font-medium text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink';
+---
+<Layout
+  title="Cómo llegar a Bukë en Chía: horarios y parqueadero"
+  description="Estamos en el Km 2, Chía, Cundinamarca, cerca del C.C. Fontanar. Abrimos todos los días desde las 7:00 a.m. y tenemos parqueadero gratis. Mira el mapa."
+>
+  <Header fijo />
+
+  <main>
+    <div class="mx-auto max-w-6xl px-6 pt-4">
+      <Migas nombre="Ubicación y horarios" />
+      <h1 class="mt-6 font-display text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">Cómo llegar a Bukë</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink/85 md:text-lg">
+        Nos encuentras muy cerca del centro comercial Fontanar. Si vienes en carro, el parqueadero es gratis; si vienes con tu
+        mascota, <a href="/pet-friendly/" class={enlace}>también es bienvenida</a>. Antes de salir puedes
+        <a href="/menu/" class={enlace}>mirar el menú con precios</a>.
+      </p>
+    </div>
+
+    <Ubicacion />
+  </main>
+</Layout>

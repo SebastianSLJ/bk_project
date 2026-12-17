@@ -1,0 +1,114 @@
+---
+// Encabezado de todas las páginas: cinta, menú desplegable, logo y botón de acción.
+import { Image } from 'astro:assets';
+import logoImage from '../images/45.png';
+import { icons } from '../data/iconos';
+import { negocio, whatsappUrl } from '../data/negocio';
+
+interface Enlace {
+  label: string;
+  href: string;
+  /** Clave de src/data/iconos.ts. Sin ícono se muestra solo el texto. */
+  icon?: string;
+  external?: boolean;
+  /** Línea divisoria encima. */
+  separador?: boolean;
+}
+
+interface Props {
+  /** Queda fijo arriba al hacer scroll. */
+  fijo?: boolean;
+  logoHref?: string;
+  cinta?: string[];
+  enlaces?: Enlace[];
+  cta?: { label: string; href: string; external?: boolean };
+}
+
+const {
+  fijo = false,
+  logoHref = '/',
+  cinta = ['Pan artesanal', 'Desayunos', 'Almuerzos', 'Repostería'],
+  enlaces = [
+    { label: 'Inicio', href: '/', icon: 'home' },
+    { label: 'Ver todo el menú', href: '/menu/', icon: 'menu' },
+    { label: 'Desayunos', href: '/desayunos/', icon: 'sunrise', separador: true },
+    { label: 'Almuerzos', href: '/almuerzos/', icon: 'lunch' },
+    { label: 'Pan artesanal', href: '/pan-artesanal/', icon: 'bread' },
+    { label: 'Pet Friendly', href: '/pet-friendly/', icon: 'paw', separador: true },
+    { label: 'Cómo llegar', href: '/ubicacion/', icon: 'pin' },
+  ],
+  cta = { label: 'Domicilios', href: whatsappUrl(), external: true },
+} = Astro.props;
+
+const externo = (external?: boolean) => (external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+---
+<header class:list={['border-b border-ink/10 bg-paper text-ink shadow-[0_2px_8px_rgba(0,0,0,0.08)]', fijo ? 'sticky top-0 z-30' : 'relative z-40']}>
+  <div class="announcement-ribbon" role="region" aria-label={cinta.join(', ')}>
+    <div class="announcement-track" aria-hidden="true">
+      {Array.from({ length: 4 }).map(() => (
+        <div class="announcement-group">
+          {cinta.map((item) => (
+            <span class="announcement-item">{item}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+  <nav class="relative mx-auto flex min-h-16 md:min-h-24 max-w-6xl items-center justify-between px-4 py-2 md:px-6" aria-label="Principal">
+    <div class="relative flex min-w-0 items-center justify-self-start">
+      <button id="mobile-menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-menu" class="flex size-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-ink/10">
+        <span class="flex w-5 flex-col gap-1.5" aria-hidden="true">
+          <span class="h-0.5 w-full bg-current"></span>
+          <span class="h-0.5 w-full bg-current"></span>
+          <span class="h-0.5 w-full bg-current"></span>
+        </span>
+      </button>
+      <ul
+        id="primary-menu"
+        class="absolute left-0 top-[calc(100%+0.75rem)] z-40 hidden min-w-52 flex-col gap-1 rounded-lg border border-ink/10 bg-paper p-2 text-ink shadow-lg"
+      >
+        {enlaces.map((e) => (
+          <li class:list={[e.separador && 'mt-1 border-t border-ink/15 pt-1']}>
+            {e.icon ? (
+              <a href={e.href} {...externo(e.external)} class="flex items-center gap-3 rounded px-3 py-2 font-medium hover:bg-ink/10">
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-full border border-current">
+                  <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[e.icon]} />
+                </span>
+                {e.label}
+              </a>
+            ) : (
+              <a href={e.href} {...externo(e.external)} class="block rounded px-3 py-3 font-medium hover:bg-ink/10">{e.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <a href={logoHref} aria-label={`${negocio.marca}, inicio`} class="absolute left-1/2 top-1/2 flex h-auto w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center md:w-35">
+      <Image src={logoImage} alt={negocio.marca} widths={[160, 280, 420]} sizes="(min-width: 768px) 8.75rem, 5rem" loading="eager" class="block h-auto w-full object-contain" />
+    </a>
+    <a href={cta.href} {...externo(cta.external)} class="inline-flex min-h-11 items-center rounded-full bg-ink px-2 py-2 text-xs font-medium text-paper sm:px-5 sm:text-base">{cta.label}</a>
+  </nav>
+</header>
+
+<script>
+  const menuToggle = document.querySelector<HTMLButtonElement>('#mobile-menu-toggle');
+  const primaryMenu = document.querySelector<HTMLUListElement>('#primary-menu');
+
+  const closeMenu = () => {
+    primaryMenu?.classList.add('hidden');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    menuToggle?.setAttribute('aria-label', 'Abrir menú');
+  };
+
+  menuToggle?.addEventListener('click', () => {
+    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+    menuToggle.setAttribute('aria-label', isExpanded ? 'Abrir menú' : 'Cerrar menú');
+    primaryMenu?.classList.toggle('hidden', isExpanded);
+  });
+
+  primaryMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+</script>

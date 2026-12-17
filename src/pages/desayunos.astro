@@ -1,0 +1,19 @@
+---
+import PaginaProductos from '../components/PaginaProductos.astro';
+import { desayunos } from '../utils/menu';
+---
+<PaginaProductos
+  title="Desayunos en Chía, caseros y recién hechos | Bukë"
+  description="Huevos rancheros, calentado, caldo de costilla, changua, tamales y pancakes con pan recién horneado. Desayuna en Bukë, en Chía, desde las 7:00 a.m."
+  nombre="Desayunos"
+  antetitulo="El desayuno no debería tener horario"
+  h1="Desayunos en Chía"
+  intro="Del caldo de costilla y la changua a los pancakes y las tostadas francesas, siempre con pan recién horneado. Abrimos todos los días desde las 7:00 a.m. y tu mascota también es bienvenida."
+  h2="Platos y precios"
+  productos={await desayunos()}
+  relacionadas={[
+    { label: 'Acompaña con nuestro pan artesanal', href: '/pan-artesanal/' },
+    { label: 'Cafés, jugos y bebidas', href: '/menu/#bebidas' },
+    { label: 'Ver el menú completo', href: '/menu/' },
+  ]}
+/>

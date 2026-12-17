@@ -1,12 +1,12 @@
 // Fuente única de los datos del negocio. Footer, ubicación, botones, metadatos y datos estructurados leen de aquí.
 // Si un dato no está confirmado, va en docs/seo/SEO_PENDIENTES.md y no en este archivo.
 
-export type Dia = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday' | 'PublicHolidays';
+export type Dia = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
 
 export interface Horario {
   /** Texto visible. */
   etiqueta: string;
-  /** Días para los datos estructurados. */
+  /** Días para los datos estructurados. Los festivos solo van en el texto visible. */
   dias: Dia[];
   /** Formato 24 horas, HH:MM. */
   abre: string;
@@ -37,7 +37,7 @@ export const negocio = {
   horarios: [
     { etiqueta: 'Lunes a jueves', dias: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], abre: '07:00', cierra: '19:00' },
     { etiqueta: 'Viernes y sábado', dias: ['Friday', 'Saturday'], abre: '07:00', cierra: '20:00' },
-    { etiqueta: 'Domingos y festivos', dias: ['Sunday', 'PublicHolidays'], abre: '07:00', cierra: '19:00' },
+    { etiqueta: 'Domingos y festivos', dias: ['Sunday'], abre: '07:00', cierra: '19:00' },
   ] as Horario[],
 
   redes: {

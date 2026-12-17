@@ -1,0 +1,19 @@
+---
+// Ruta de navegación visible (Inicio / página) con sus datos estructurados.
+import JsonLd from './seo/JsonLd.astro';
+import { migasSchema } from '../data/schema';
+
+interface Props {
+  nombre: string;
+}
+
+const { nombre } = Astro.props;
+---
+<JsonLd datos={migasSchema(nombre, Astro.url.pathname, Astro.site!)} />
+<nav aria-label="Ruta de navegación" class="text-sm text-ink/85">
+  <ol class="flex items-center gap-2">
+    <li><a href="/" class="inline-flex min-h-11 items-center underline decoration-ink/40 underline-offset-4 hover:decoration-ink">Inicio</a></li>
+    <li aria-hidden="true">/</li>
+    <li aria-current="page">{nombre}</li>
+  </ol>
+</nav>

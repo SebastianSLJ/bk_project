@@ -1,0 +1,31 @@
+---
+// Fila de botones con los estilos de la home. El primero va relleno.
+interface Accion {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+interface Props {
+  acciones: Accion[];
+  class?: string;
+}
+
+const { acciones, class: clase } = Astro.props;
+---
+<ul class:list={['flex flex-col gap-3 sm:flex-row sm:flex-wrap', clase]}>
+  {acciones.map((a, i) => (
+    <li>
+      <a
+        href={a.href}
+        {...(a.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        class:list={[
+          'flex min-h-14 items-center justify-center rounded-full px-6 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:opacity-80',
+          i === 0 ? 'bg-ink text-paper' : 'border-2 border-ink hover:bg-ink hover:text-paper',
+        ]}
+      >
+        {a.label}
+      </a>
+    </li>
+  ))}
+</ul>
