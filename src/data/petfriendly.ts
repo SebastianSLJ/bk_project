@@ -5,7 +5,7 @@ import type { ImageMetadata } from 'astro';
 import jack from '../images/Pets/Jack.jpg';
 import mila from '../images/Pets/Mila.JPG';
 import rob from '../images/Pets/Rob.JPG';
-import comodin from '../images/Pets/Contraluz - Comodin.jpg';
+import newDog from '../images/Pets/NewDog.jpeg';
 
 export interface PetFriendlyImage {
   src: ImageMetadata;
@@ -23,7 +23,7 @@ export const petFriendlyImages: PetFriendlyImage[] = [
   { src: jack, alt: 'Perro pequeño de pelaje claro lamiéndose la nariz dentro de Bukë', focus: '50% 19%', filter: 'brightness(0.96) saturate(0.88)' },
   { src: mila, alt: 'Perra blanca de ojos azules sentada y sonriendo en el salón de Bukë', focus: '50% 43%', filter: 'sepia(0.1)' },
   { src: rob, alt: 'Perro blanco con manchas grises sentado sobre el piso de madera de Bukë', focus: '50% 51%' },
-  { src: comodin, alt: 'Perro bernés de montaña sentado en la terraza de Bukë, rodeado de plantas', focus: '77% 44%', zoom: 1.3, filter: 'brightness(1.08) sepia(0.15)' },
+  { src: newDog, alt: 'Cachorro salchicha con arnés naranja sentado en una banca de la terraza de Bukë', focus: '50% 100%', filter: 'saturate(0.9)' },
 ];
 
 

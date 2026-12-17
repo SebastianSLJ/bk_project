@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logoBeige from '../images/LogoBukeBeige-recortado.png';
 import { marca, eslogan, valores, columnas, redes, contacto, legal } from '../data/footer';
 import type { IconoValor, IconoRed } from '../data/footer';
 
@@ -44,7 +46,7 @@ const tituloClass = 'text-xs font-bold uppercase tracking-[0.2em] text-wheat';
     <div class="mx-auto grid max-w-6xl gap-10 px-6 pt-14 pb-10 md:grid-cols-12 md:gap-8">
       <!-- Marca -->
       <div class="md:col-span-4">
-        <p class="font-display text-4xl font-bold tracking-tight">{marca}</p>
+        <Image src={logoBeige} alt={marca} widths={[224, 448]} sizes="14rem" class="h-auto w-56" />
         <p class="mt-3 max-w-xs text-base leading-relaxed text-paper/80">{eslogan}</p>
         <ul class="mt-6 flex items-center gap-1 -ml-3">
           {redes.map((red) => (
